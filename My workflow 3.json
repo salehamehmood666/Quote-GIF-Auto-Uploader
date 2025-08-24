@@ -1,0 +1,102 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -432,
+        -32
+      ],
+      "id": "ac21cd6a-ac75-44ac-b8c7-3d34cab27750",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const quotes = [\n  \"Utho, jaago, aur tab tak mat ruko jab tak manzil na mil jaye. — Vivekananda\",\n  \"Small steps every day lead to big results.\",\n  \"Jitni mehnat, utna nikal — keep going! 💪\",\n  \"Discipline beats motivation when motivation is low.\",\n  \"Kal se nahi — aaj se shuru karo.\",\n  \"You don’t need to be perfect, just consistent.\",\n  \"Mehnat kabhi zaya nahi jati — trust the process.\"\n];\n\nconst gifs = [\n  \"https://media.giphy.com/media/26xBukhKTYq6nJY8g/giphy.gif\",\n  \"https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif\",\n  \"https://media.giphy.com/media/3o6ZsWT0N8F2f7WQ3y/giphy.gif\",\n  \"https://media.giphy.com/media/l0HlNQ03J5JxX6l2g/giphy.gif\",\n  \"https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif\"\n];\n\nfunction pick(a){ return a[Math.floor(Math.random()*a.length)]; }\n\nconst message = pick(quotes) + \"\\n\\n#motivation #wellness #SehasOrganics\";\nconst gif = pick(gifs);\n\nreturn [{ json: { message, gif } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        -32
+      ],
+      "id": "420b2fb7-430b-4304-9b75-3bf47b818c9d",
+      "name": "pick quote and gif"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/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",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "{   \"blocks\": [     {       \"type\": \"section\",       \"text\": {          \"type\": \"mrkdwn\",          \"text\": \"Small steps every day lead to big results. #motivation #wellness\"        }     },     {       \"type\": \"image\",       \"image_url\": \"https://i.giphy.com/media/xT4uQCnq6bDx8itLhK/giphy.gif\",       \"alt_text\": \"Daily motivation\"     }   ] }"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -16,
+        -32
+      ],
+      "id": "14744269-dd2d-41a2-8002-b8ecc3570ff4",
+      "name": "send to slack"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "pick quote and gif",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pick quote and gif": {
+      "main": [
+        [
+          {
+            "node": "send to slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "send to slack": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0854d9cf-a386-4ec1-8d15-c141b819214c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1ea5485a8bb134232aa1af54bf5809dbd82ee3f0106797f77eae0fd08eabdf6a"
+  },
+  "id": "2RPzOlb51PX1ygVW",
+  "tags": []
+}
